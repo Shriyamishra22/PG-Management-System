@@ -208,7 +208,7 @@ export default function RoomsPage() {
           tenants.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {rooms.map((room) => {
             const vacant = Math.max(room.capacity - room.occupiedBeds, 0);
             return (
@@ -233,7 +233,7 @@ export default function RoomsPage() {
                       className={`h-1.5 w-1.5 rounded-full ${vacant > 0 ? 'bg-[#15803d]' : 'bg-[#71717a]'
                         }`}
                     />
-                    {vacant > 0 ? `${vacant} vacant` : 'Full'}
+                    {vacant > 0 ? `${vacant} Bed Free` : 'Occupied / Full'}
                   </span>
                 </div>
 
@@ -268,7 +268,7 @@ export default function RoomsPage() {
                         onClick={() => openManualModal(room)}
                         className="font-semibold text-[#0d9488] hover:underline"
                       >
-                        + Add tenant
+                        + Add Guest
                       </button>
                     )}
                   </div>
@@ -350,7 +350,7 @@ export default function RoomsPage() {
                   />
                 </div>
               ) : (
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="mb-1 block text-[13px] font-medium text-[#1c1917]">
                       No. of rooms
@@ -367,7 +367,7 @@ export default function RoomsPage() {
                   </div>
                   <div>
                     <label className="mb-1 block text-[13px] font-medium text-[#1c1917]">
-                      Start number
+                      Room number
                     </label>
                     <input
                       type="number"
@@ -375,17 +375,6 @@ export default function RoomsPage() {
                       value={form.startingNumber}
                       onChange={(e) => setForm({ ...form, startingNumber: e.target.value })}
                       className="tabular h-9 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[13px] font-medium text-[#1c1917]">
-                      Prefix (opt)
-                    </label>
-                    <input
-                      value={form.roomPrefix}
-                      onChange={(e) => setForm({ ...form, roomPrefix: e.target.value })}
-                      placeholder="e.g. A-"
-                      className="h-9 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none"
                     />
                   </div>
                 </div>
@@ -422,10 +411,10 @@ export default function RoomsPage() {
                   <input
                     type="number"
                     min={1}
-                    required
+                    readOnly
+                    disabled
                     value={form.capacity}
-                    onChange={(e) => setForm({ ...form, capacity: e.target.value })}
-                    className="tabular h-9 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none"
+                    className="tabular h-9 w-full cursor-not-allowed rounded-lg border hairline bg-[#f0fdfa] px-3 text-[14px] text-[#52525b] outline-none"
                   />
                 </div>
               </div>

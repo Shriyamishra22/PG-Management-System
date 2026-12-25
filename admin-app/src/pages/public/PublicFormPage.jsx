@@ -14,7 +14,8 @@ export default function PublicFormPage() {
     fullName: '',
     mobileNumber: '',
     fatherName: '',
-    fatherMobileNumber: ''
+    fatherMobileNumber: '',
+    address: ''
   });
   const [aadhaarFront, setAadhaarFront] = useState(null);
   const [aadhaarBack, setAadhaarBack] = useState(null);
@@ -55,6 +56,11 @@ export default function PublicFormPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     setSubmitError('');
+    if (form.mobileNumber.trim() === form.fatherMobileNumber.trim()) {
+      setSubmitError('Student mobile number and Father mobile number cannot be the same');
+      return;
+    }
+
     if (!aadhaarFront || !aadhaarBack) {
       setSubmitError('Please upload both Aadhaar front and back photos');
       return;
@@ -65,6 +71,7 @@ export default function PublicFormPage() {
     fd.append('mobileNumber', form.mobileNumber);
     fd.append('fatherName', form.fatherName);
     fd.append('fatherMobileNumber', form.fatherMobileNumber);
+    fd.append('address', form.address);
     fd.append('aadhaarFront', aadhaarFront);
     fd.append('aadhaarBack', aadhaarBack);
 
@@ -109,38 +116,15 @@ export default function PublicFormPage() {
   if (submittedId) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-transparent p-5">
-        <div className="w-full max-w-md rounded-2xl border hairline app-card p-7 sm:p-8">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#22c55e]/15 text-[#15803d]">
-            <CheckCircle2 size={20} strokeWidth={1.5} />
+        <div className="w-full max-w-md rounded-2xl border hairline app-card p-8 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#ccfbf1] text-[#0d9488]">
+            <CheckCircle2 size={28} strokeWidth={1.8} />
           </div>
-          <h1 className="mt-4 text-[22px] font-medium text-[#1c1917]">Application submitted</h1>
+          <h1 className="mt-4 text-[24px] font-semibold text-[#1c1917]">Thank You!</h1>
           <p className="mt-2 text-[14px] leading-relaxed text-[#52525b]">
-            Your KYC details have been sent to {pg.name}. The PG manager will verify your documents
-            and assign your room.
+            Your application has been submitted to <span className="font-medium text-[#1c1917]">{pg.name}</span>.
+            The PG manager will verify your details and contact you soon.
           </p>
-          <div className="mt-5 rounded-xl border hairline bg-[#f8f9fb] p-4 text-[13px]">
-            <div className="text-[#71717a]">Reference ID</div>
-            <div className="tabular mt-1 break-all font-medium text-[#1c1917]">{submittedId}</div>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-            <button
-              type="button"
-              onClick={handleResetForm}
-              className="transition-surface inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0d9488] px-4 text-[13px] font-medium text-white hover:bg-[#0f766e]"
-            >
-              <RotateCcw size={14} strokeWidth={1.5} />
-              <span>Submit another</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleBack}
-              className="transition-surface inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border hairline bg-[#f8f9fb] px-4 text-[13px] font-medium text-[#1c1917] hover:bg-[#f0fdfa]"
-            >
-              <ArrowLeft size={14} strokeWidth={1.5} />
-              <span>Go back</span>
-            </button>
-          </div>
         </div>
       </div>
     );
@@ -149,14 +133,6 @@ export default function PublicFormPage() {
   return (
     <div className="min-h-screen bg-transparent px-4 py-6 sm:py-10">
       <div className="mx-auto max-w-xl">
-        <button
-          type="button"
-          onClick={handleBack}
-          className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[#52525b] hover:text-[#1c1917]"
-        >
-          <ArrowLeft size={14} strokeWidth={1.5} />
-          <span>Back</span>
-        </button>
 
         <div className="rounded-2xl border hairline app-card p-6 sm:p-8">
           <div className="flex items-start gap-3 border-b hairline pb-5">
@@ -228,7 +204,7 @@ export default function PublicFormPage() {
                   value={form.fatherName}
                   onChange={(e) => setForm({ ...form, fatherName: e.target.value })}
                   placeholder="Father full name"
-                  className="h-10 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none focus:border-[#fafafa]/40"
+                  className="h-10 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none focus:border-[#0d9488]"
                 />
               </div>
 
@@ -243,9 +219,22 @@ export default function PublicFormPage() {
                   value={form.fatherMobileNumber}
                   onChange={(e) => setForm({ ...form, fatherMobileNumber: e.target.value })}
                   placeholder="10-digit number"
-                  className="tabular h-10 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none focus:border-[#fafafa]/40"
+                  className="tabular h-10 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none focus:border-[#0d9488]"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-[13px] font-medium text-[#1c1917]">
+                Permanent address
+              </label>
+              <input
+                required
+                value={form.address}
+                onChange={(e) => setForm({ ...form, address: e.target.value })}
+                placeholder="Enter full permanent address"
+                className="h-10 w-full rounded-lg border hairline bg-[#f8f9fb] px-3 text-[14px] text-[#1c1917] outline-none focus:border-[#0d9488]"
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">

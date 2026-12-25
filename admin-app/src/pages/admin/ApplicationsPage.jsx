@@ -111,29 +111,28 @@ export default function ApplicationsPage() {
       </div>
 
       <div className="overflow-hidden rounded-2xl border hairline app-card">
-        {/* Mobile Cards */}
-        <div className="divide-y divide-[#eceef2] md:hidden">
+        <div className="grid grid-cols-1 gap-3 p-4 md:grid-cols-2">
           {loading ? (
-            <div className="px-5 py-8 text-center text-[13px] text-[#71717a]">
+            <div className="col-span-full py-8 text-center text-[14px] text-[#71717a]">
               Loading applications...
             </div>
           ) : applications.length === 0 ? (
-            <div className="px-5 py-8 text-center text-[13px] text-[#71717a]">
+            <div className="col-span-full py-8 text-center text-[14px] text-[#71717a]">
               No pending form submissions
             </div>
           ) : (
             applications.map((app) => (
-              <div key={app._id} className="space-y-3 px-4 py-4">
+              <div key={app._id} className="space-y-3 rounded-xl border hairline bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="truncate text-[15px] font-medium text-[#1c1917]">
+                    <div className="truncate text-[15px] font-semibold text-[#1c1917]">
                       {app.fullName}
                     </div>
                     <div className="tabular text-[12px] text-[#52525b]">
                       Mobile: {app.mobileNumber}
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-md bg-[#f0fdfa] px-2 py-0.5 text-[11px] font-medium text-[#1c1917]">
+                  <span className="shrink-0 rounded-md bg-[#ccfbf1] px-2 py-0.5 text-[11px] font-medium text-[#0f766e]">
                     {app.pgId?.name}
                   </span>
                 </div>
@@ -147,74 +146,26 @@ export default function ApplicationsPage() {
                   <span className="tabular text-[12px] text-[#71717a]">
                     {new Date(app.createdAt).toLocaleDateString('en-IN')}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => openReviewModal(app)}
-                    className="h-9 rounded-lg bg-[#0d9488] px-4 text-[13px] font-medium text-white hover:bg-[#0f766e]"
-                  >
-                    Review & assign
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openReviewModal(app)}
+                      className="h-8 rounded-lg border hairline bg-[#f8f9fb] px-3 text-[12px] font-medium text-[#1c1917] hover:bg-[#f0fdfa]"
+                    >
+                      View
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openReviewModal(app)}
+                      className="h-8 rounded-lg bg-[#0d9488] px-3 text-[12px] font-medium text-white hover:bg-[#0f766e]"
+                    >
+                      Accept
+                    </button>
+                  </div>
                 </div>
               </div>
             ))
           )}
-        </div>
-
-        {/* Desktop Table */}
-        <div className="hidden overflow-x-auto md:block">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b hairline text-[12px] text-[#71717a]">
-                <th className="px-6 py-3 font-medium">Applicant</th>
-                <th className="px-6 py-3 font-medium">Mobile</th>
-                <th className="px-6 py-3 font-medium">Father details</th>
-                <th className="px-6 py-3 font-medium">PG property</th>
-                <th className="px-6 py-3 font-medium">Submitted</th>
-                <th className="px-6 py-3 text-right font-medium">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#eceef2] text-[14px]">
-              {loading ? (
-                <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-[#71717a]">
-                    Loading applications...
-                  </td>
-                </tr>
-              ) : applications.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-[#71717a]">
-                    No pending form submissions
-                  </td>
-                </tr>
-              ) : (
-                applications.map((app) => (
-                  <tr key={app._id} className="hover:bg-[#f8f9fb]">
-                    <td className="px-6 py-4 font-medium text-[#1c1917]">{app.fullName}</td>
-                    <td className="tabular px-6 py-4 text-[#52525b]">{app.mobileNumber}</td>
-                    <td className="px-6 py-4">
-                      <div className="text-[#1c1917]">{app.fatherName}</div>
-                      <div className="tabular text-[12px] text-[#71717a]">
-                        {app.fatherMobileNumber}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-[#52525b]">{app.pgId?.name}</td>
-                    <td className="tabular px-6 py-4 text-[#71717a]">
-                      {new Date(app.createdAt).toLocaleDateString('en-IN')}
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => openReviewModal(app)}
-                        className="h-8 rounded-lg bg-[#0d9488] px-3 text-[12px] font-medium text-white hover:bg-[#0f766e]"
-                      >
-                        Review & assign
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
         </div>
       </div>
 

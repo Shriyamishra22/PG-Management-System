@@ -9,6 +9,7 @@ export default function PGsPage() {
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
   const [copiedId, setCopiedId] = useState('');
+  const [qrPg, setQrPg] = useState(null);
   const [error, setError] = useState('');
   const [form, setForm] = useState({
     name: '',
@@ -182,11 +183,11 @@ export default function PGsPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => downloadQr(pg)}
+                    onClick={() => setQrPg(pg)}
                     className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#99f6e4] bg-[#f0fdfa] px-2.5 text-[11px] font-medium text-[#0f766e]"
                   >
                     <QrCode size={13} />
-                    <span>Download QR</span>
+                    <span>QR Code</span>
                   </button>
                 </div>
                 <Link
@@ -263,6 +264,56 @@ export default function PGsPage() {
                 Add PG
               </button>
             </form>
+          </div>
+        </div>
+      )}
+      {qrPg && (
+        <div
+          onClick={() => setQrPg(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[340px] rounded-2xl border hairline bg-white p-5 text-center shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b hairline pb-3">
+              <h2 className="text-[16px] font-semibold text-[#1c1917]">{qrPg.name} — QR</h2>
+              <button
+                type="button"
+                onClick={() => setQrPg(null)}
+                className="rounded-md p-1 text-[#71717a]"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <p className="mt-3 text-[12px] text-[#52525b]">
+              Scan this QR code to open the public admission form
+            </p>
+            <div className="mt-3 flex justify-center rounded-xl border hairline bg-[#f8f9fb] p-4">
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(
+                  `${window.location.origin}/apply/${qrPg.slug}`
+                )}`}
+                alt={`QR for ${qrPg.name}`}
+                className="h-52 w-52 rounded-lg object-contain"
+              />
+            </div>
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => downloadQr(qrPg)}
+                className="h-9 flex-1 rounded-xl bg-[#0d9488] text-[13px] font-semibold text-white hover:bg-[#0f766e]"
+              >
+                Download QR
+              </button>
+              <button
+                type="button"
+                onClick={() => setQrPg(null)}
+                className="h-9 rounded-xl border hairline bg-[#f8f9fb] px-4 text-[13px] font-medium text-[#1c1917]"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
