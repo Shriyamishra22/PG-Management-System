@@ -46,13 +46,29 @@ export const submitPublicApplication = asyncHandler(async (req, res) => {
     return res.status(403).json({ message: 'This PG form is temporarily unavailable' });
   }
 
-  const { fullName, mobileNumber, fatherName, fatherMobileNumber } = req.body;
+  const { fullName, mobileNumber, fatherName, fatherMobileNumber, address } = req.body;
   const frontFile = req.files?.aadhaarFront?.[0];
   const backFile = req.files?.aadhaarBack?.[0];
 
-  if (!fullName || !mobileNumber || !fatherName || !fatherMobileNumber) {
+  if (!fullName || !mobileNumber || !fatherName || !fatherMobileNumber || !address) {
     return res.status(400).json({
-      message: 'Student name, mobile number, father name, and father mobile number are required'
+      message: 'Student name, mobile number, father name, father mobile number, and permanent address are required'
+    });
+  }
+
+  if (mobileNumber.trim() === fatherMobileNumber.trim()) {
+    return res.status(400).json({
+      message: 'Student mobile number and Father mobile number cannot be the same'
+    });
+  }
+
+  const existing = await Tenant.findOne({
+    pgId: pg._id,
+    mobileNumber: mobileNumber.trim()
+  }).lean();
+  if (existing) {
+    return res.status(409).json({
+      message: 'An application with this mobile number has already been submitted'
     });
   }
 
@@ -69,6 +85,7 @@ export const submitPublicApplication = asyncHandler(async (req, res) => {
     mobileNumber: mobileNumber.trim(),
     fatherName: fatherName.trim(),
     fatherMobileNumber: fatherMobileNumber.trim(),
+    address: address.trim(),
     aadhaarFrontFile: frontFile.filename,
     aadhaarBackFile: backFile.filename,
     status: 'PENDING'
